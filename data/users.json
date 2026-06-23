@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password_hash": "$2a$10$56PVpKpKMKuUPWVeosvBCu7iNX7wHgylCEf4lbanq6M99Bo/bl1OW",
+    "full_name": "System Admin",
+    "role": "Admin",
+    "permissions": {
+      "dashboard_view": true,
+      "leads_view": true,
+      "finance_view": true,
+      "addlead_view": true,
+      "reports_view": true,
+      "users_view": true,
+      "lead_add": true,
+      "lead_edit": true,
+      "lead_delete": true,
+      "finance_save": true,
+      "user_create": true
+    },
+    "active": true
+  },
+  {
+    "id": 2,
+    "username": "ahmed ayad",
+    "password_hash": "$2a$10$Uk5sitwTDPq3sVt70rRUmOn1wJEGMs49ZV1X0UE2nrLA3IBRUzyNu",
+    "full_name": "Ahmed Ayad",
+    "role": "Admin",
+    "permissions": {
+      "dashboard_view": true,
+      "leads_view": true,
+      "finance_view": true,
+      "addlead_view": true,
+      "reports_view": true,
+      "users_view": true,
+      "lead_add": true,
+      "lead_edit": true,
+      "lead_delete": true,
+      "finance_save": true,
+      "user_create": true
+    },
+    "active": true
+  },
+  {
+    "id": 3,
+    "username": "eslam",
+    "password_hash": "$2a$10$rO10yoAfzZVZ61uwPms8/eohcCoDraucJ9Ybj5n0VK8tJnb9Pacwm",
+    "full_name": "eslam",
+    "role": "Admin",
+    "permissions": {
+      "dashboard_view": true,
+      "leads_view": true,
+      "finance_view": true,
+      "addlead_view": true,
+      "reports_view": true,
+      "users_view": true,
+      "lead_add": true,
+      "lead_edit": true,
+      "lead_delete": true,
+      "finance_save": true,
+      "user_create": true
+    },
+    "active": true
+  },
+  {
+    "id": 4,
+    "username": "ahned nasser",
+    "password_hash": "$2a$10$/mdfxxxiDYGlXY/O7Pvh5uDb17i00MbQoTErH/Ip8alyhbusw2aha",
+    "full_name": "ahned nasser",
+    "role": "Manager",
+    "permissions": {
+      "dashboard_view": true,
+      "leads_view": true,
+      "finance_view": true,
+      "addlead_view": true,
+      "reports_view": true,
+      "users_view": true,
+      "lead_add": true,
+      "lead_edit": true,
+      "lead_delete": true,
+      "finance_save": true,
+      "user_create": false
+    },
+    "active": true
+  }
+]

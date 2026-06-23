@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMIERE PRO MAX</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="loginPage" class="login-page login-split">
+    <div class="login-brand-panel">
+      <div class="login-brand-content">
+        <img class="samria-login-logo" src="assets/samria-logo.png" alt="Al Samria Medical Center">
+        <div class="finance-mark-wrap">
+          <img class="finance-login-logo" src="assets/finance-logo.jpg" alt="Finance Egypt Office">
+        </div>
+      </div>
+    </div>
+    <div class="login-form-panel">
+      <div class="login-welcome">
+        <span></span>
+        <p>Welcome to</p>
+        <span></span>
+      </div>
+      <h1 class="login-main-title">LUMIERE PRO MAX</h1>
+      <h3 class="login-subtitle">Finance Team</h3>
+      <div class="login-card modern-login-card">
+        <div class="login-badge">LP</div>
+        <h2>LUMIERE<br>PRO MAX</h2>
+        <h3>Finance Team</h3>
+        <div class="login-input-wrap"><span>👤</span><input id="loginUsername" placeholder="Username"></div>
+        <div class="login-input-wrap"><span>🔒</span><input id="loginPassword" type="password" placeholder="Password"><button type="button" class="password-toggle" onclick="togglePasswordVisibility()">👁</button></div>
+        <button class="login-submit" onclick="login()">Login <b>›</b></button>
+        <small>Default: <b>admin / 1234</b></small>
+      </div>
+      <div class="login-footer">LUMIERE PRO MAX © Finance Egypt Office</div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo small">LP</div>
+        <h2>LUMIERE<br><span>PRO MAX</span></h2>
+      </div>
+      <button data-permission="dashboard_view" onclick="showPage('dashboard')">📊 Dashboard</button>
+      <button data-permission="leads_view" onclick="showPage('leads')">👥 Leads</button>
+      <button data-permission="finance_view" onclick="showPage('finance')">💰 Finance</button>
+      <button data-permission="finance_view" onclick="showPage('noShow')">🚫 No Show</button>
+      <button data-permission="addlead_view" onclick="showPage('addLead')">➕ Add Lead</button>
+      <button data-permission="reports_view" onclick="showPage('reports')">📈 Reports</button>
+      <button data-permission="users_view" onclick="showPage('campaigns')">🎯 Campaigns</button>
+      <button data-permission="users_view" onclick="showPage('users')">🔐 Users</button>
+      <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main">
+      <header>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="welcomeText">Finance Team System</p>
+      </header>
+
+      
+      
+      <section id="dashboard" class="page">
+        <div class="cfo-dashboard pro-dashboard">
+          <div class="dashboard-modern-head">
+            <div>
+              <h2>📊 Dashboard</h2>
+              <p>Overview of leads, attendance and revenue performance</p>
+            </div>
+            <div class="date-range-box modern-filter-box">
+              <label>
+                From Date
+                <input id="dashboardFromDate" type="date" >
+              </label>
+              <label>
+                To Date
+                <input id="dashboardToDate" type="date" >
+              </label>
+              <button onclick="renderDashboard()">Apply</button>
+              <button class="secondary" onclick="clearDashboardDateFilter()">Clear</button>
+            </div>
+          </div>
+
+          <div class="cfo-kpi-grid kpi-five-grid">
+            <div class="cfo-kpi kpi-blue">
+              <div class="kpi-circle-icon">👥</div>
+              <span>Total Leads</span>
+              <strong id="totalLeads">0</strong>
+              <small>All leads in selected period</small>
+              <div class="kpi-progress"><i id="totalLeadsBar"></i></div>
+            </div>
+
+            <div class="cfo-kpi success">
+              <div class="kpi-circle-icon">✅</div>
+              <span>Attended</span>
+              <strong id="attendedLeads">0</strong>
+              <small id="attendanceRate">0% Attended</small>
+              <div class="kpi-progress green"><i id="attendedBar"></i></div>
+            </div>
+
+            <div class="cfo-kpi danger">
+              <div class="kpi-circle-icon">👤✖</div>
+              <span>Not Attended</span>
+              <strong id="notAttendedLeads">0</strong>
+              <small id="notAttendanceRate">0% Not Attended</small>
+              <div class="kpi-progress red"><i id="notAttendedBar"></i></div>
+            </div>
+
+            <div class="cfo-kpi pending">
+              <div class="kpi-circle-icon">🕘</div>
+              <span>Pending</span>
+              <strong id="pendingLeads">0</strong>
+              <small id="pendingRate">0% Pending</small>
+              <div class="kpi-progress orange"><i id="pendingBar"></i></div>
+            </div>
+
+            <div class="cfo-kpi money">
+              <div class="kpi-circle-icon">💲</div>
+              <span>Total Paid Amount</span>
+              <strong id="dashboardPaidAmount">0</strong>
+              <small>Confirmed revenue</small>
+              <div class="kpi-progress purple"><i id="paidBar"></i></div>
+            </div>
+          </div>
+
+          <div class="best-of-box">
+            <div class="best-of-title"><span class="cup-icon">🏆</span><strong>BEST OF</strong></div>
+            <div class="best-of-grid">
+              <div class="best-of-item">
+                <div class="best-icon">💰</div>
+                <div><span>Best of Month Income</span><strong id="bestMonthIncomeName">-</strong><small id="bestMonthIncomeMeta">0 SAR</small></div>
+              </div>
+              <div class="best-of-item">
+                <div class="best-icon">👥</div>
+                <div><span>Best of Month Leads</span><strong id="bestMonthLeadsName">-</strong><small id="bestMonthLeadsMeta">0 Leads</small></div>
+              </div>
+              <div class="best-of-item">
+                <div class="best-icon">🏢</div>
+                <div><span>Best of Branch</span><strong id="bestBranchName">-</strong><small id="bestBranchMeta">0 Leads</small></div>
+              </div>
+              <div class="best-of-item">
+                <div class="best-icon">⭐</div>
+                <div><span>Best Seller</span><strong id="bestSellerName">-</strong><small id="bestSellerMeta">0 SAR</small></div>
+              </div>
+              <div class="best-of-item">
+                <div class="best-icon">💳</div>
+                <div><span>Best Payment Method</span><strong id="bestPaymentMethodName">-</strong><small id="bestPaymentMethodMeta">0 SAR</small></div>
+              </div>
+              <div class="best-of-item no-border">
+                <div class="best-icon">📞</div>
+                <div><span>Best Booking Method</span><strong id="bestBookingMethodName">-</strong><small id="bestBookingMethodMeta">0 Leads</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-lower-grid">
+            <div class="cfo-section branch-card">
+              <div class="section-head">
+                <h3>🏢 Branch Performance</h3>
+                <p>Leads, attendance and paid amount by branch</p>
+              </div>
+              <div class="table-wrap cfo-table-wrap">
+                <table class="cfo-table branch-modern-table">
+                  <thead>
+                    <tr>
+                      <th>Branch</th>
+                      <th>Total Leads</th>
+                      <th>Attended</th>
+                      <th>Not Attended</th>
+                      <th>Pending</th>
+                      <th>Attended %</th>
+                      <th>Not Attended %</th>
+                      <th>Pending %</th>
+                      <th>Total Paid Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="branchSummaryTable"></tbody>
+                </table>
+              </div>
+              <div class="table-note">* Data is based on the selected period</div>
+            </div>
+
+            <div class="cfo-section method-card">
+              <div class="section-head">
+                <h3>📦 Booking Method Summary</h3>
+              </div>
+              <div id="bookingMethodSummary" class="summary-list modern-summary-list"></div>
+            </div>
+
+            <div class="cfo-section method-card">
+              <div class="section-head">
+                <h3>💳 Way of Payment Summary</h3>
+              </div>
+              <div id="paymentMethodSummary" class="summary-list modern-summary-list"></div>
+            </div>
+          </div>
+
+          <div class="cfo-section user-performance-card">
+            <div class="section-head user-section-head">
+              <h3>👤 User Performance Summary</h3>
+              <p>Performance of users based on leads and revenue</p>
+            </div>
+            <div class="table-wrap cfo-table-wrap">
+              <table class="cfo-table user-performance-table">
+                <thead>
+                  <tr>
+                    <th>User Name</th>
+                    <th>Total Leads Sent</th>
+                    <th>Attended</th>
+                    <th>Not Attended</th>
+                    <th>Pending</th>
+                    <th>Attendance %</th>
+                    <th>Total Paid Amount (SAR)</th>
+                  </tr>
+                </thead>
+                <tbody id="userPerformanceTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="leads" class="page hidden">
+        <div class="toolbar">
+          <input id="searchInput" placeholder="Search..." onkeyup="renderLeads()">
+          <select id="monthFilterLeads" onchange="renderLeads()">
+            <option value="">All Months / Total</option>
+          </select>
+          <button onclick="location.href='/api/export/leads'">Export Excel/CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Date</th><th>Mobile Number</th><th>Patient Name</th>
+                <th>Patient File Mobile</th><th>Booking Method</th><th>Sales Agent</th>
+                <th>Doctor Code</th><th>Branch</th><th>Way of Payment</th><th>Campaign</th><th>Paid Amount</th>
+                <th>Attended</th><th>Notes</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="finance" class="page hidden">
+        <div class="toolbar">
+          <input id="financeSearchInput" placeholder="Search by patient, mobile, doctor, branch..." onkeyup="renderFinance()">
+          <select id="financeMonthFilter" onchange="renderFinance()">
+            <option value="">All Months / Total</option>
+          </select>
+          <button onclick="location.href='/api/export/leads'">Export Excel/CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Date</th><th>Mobile Number</th><th>Patient Name</th>
+                <th>Patient File Mobile</th><th>Booking Method</th><th>Sales Agent</th>
+                <th>Doctor Code</th><th>Branch</th><th>Way of Payment</th><th>Campaign</th><th>Attended</th>
+                <th>Paid Amount</th><th>Finance Notes</th><th>Save</th>
+              </tr>
+            </thead>
+            <tbody id="financeTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="addLead" class="page hidden">
+        <div class="form-card">
+          <h3 id="formTitle">Add New Lead</h3>
+
+          <div class="template-box">
+            <div>
+              <strong>Bulk Import Leads</strong>
+              <p>Download Excel template, fill it, then upload it here. Imported leads will appear in Leads, Finance and Dashboard.</p>
+            </div>
+            <div class="template-actions">
+              <button onclick="location.href='/api/template/leads-xlsx'">Download Excel Template</button>
+              <label class="import-label">
+                Import Excel Template
+                <input id="importLeadsExcelFile" type="file" accept=".xlsx,.xls" onchange="importLeadsExcelTemplate(event)">
+              </label>
+            </div>
+          </div>
+
+          <input type="hidden" id="leadId">
+
+          <div class="grid">
+            <input id="leadDate" type="text" placeholder="Date e.g. 22/06/2026">
+            <input id="mobileNumber" placeholder="Mobile Number - 9 or 10 digits" maxlength="10">
+            <input id="patientName" placeholder="Patient Name">
+            <input id="patientFileMobile" placeholder="Patient File Mobile Number - 9 or 10 digits" maxlength="10">
+
+            <select id="bookingMethod">
+              <option value="">Booking Method</option>
+              <option>WhatsApp</option>
+              <option>Tiktok</option>
+              <option>Instagram</option>
+              <option>Snapshat</option>
+              <option>Old Lead</option>
+              <option>New Lead</option>
+              <option>Outbound</option>
+              <option>Inbound</option>
+            </select>
+
+            <input id="salesAgent" placeholder="Sales Agent" readonly>
+
+            <input id="doctorCode" placeholder="Doctor Code">
+
+            <select id="branch">
+              <option value="">Branch</option>
+              <option>Naseem</option>
+              <option>Samer</option>
+              <option>Rawdah</option>
+              <option>Prestige</option>
+            </select>
+
+            <select id="paymentMethod">
+              <option value="">Way of Payment</option>
+              <option>Tabby</option>
+              <option>Tamara</option>
+              <option>Transfer</option>
+              <option>App</option>
+              <option>Branch</option>
+            </select>
+
+            <select id="campaignSelect">
+              <option value="">Campaign</option>
+            </select>
+
+            <input id="paidAmount" type="number" placeholder="Paid Amount">
+          </div>
+
+          <textarea id="notes" placeholder="Notes"></textarea>
+          <button onclick="saveLead()">Save</button>
+          <button class="secondary" onclick="clearForm()">Clear</button>
+        </div>
+      </section>
+
+      
+      <section id="reports" class="page hidden">
+        <div class="form-card">
+          <h3>Reports Filters</h3>
+          <div class="grid">
+            <input id="reportFromDate" type="date" onchange="renderReports()">
+            <input id="reportToDate" type="date" onchange="renderReports()">
+            <button onclick="renderReports()">Apply</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Sales Agent Report <button onclick="exportReport('agents')">Export Excel</button></h3>
+          <div id="salesReport"></div>
+        </div>
+        <div class="panel">
+          <h3>Branch Report <button onclick="exportReport('branches')">Export Excel</button></h3>
+          <div id="branchReport"></div>
+        </div>
+        <div class="panel">
+          <h3>Doctor Report <button onclick="exportReport('doctors')">Export Excel</button></h3>
+          <div id="doctorBranchReport"></div>
+        </div>
+        <div class="panel">
+          <h3>Booking Method Report <button onclick="exportReport('booking')">Export Excel</button></h3>
+          <div id="bookingReport"></div>
+        </div>
+        <div class="panel">
+          <h3>Payment Method Report <button onclick="exportReport('payment')">Export Excel</button></h3>
+          <div id="paymentReport"></div>
+        </div>
+        <div class="panel">
+          <h3>Campaign Report <button onclick="exportReport('campaigns')">Export Excel</button></h3>
+          <div id="campaignReport"></div>
+        </div>
+      </section>
+
+      
+      
+      
+      <section id="noShow" class="page hidden">
+        <div class="toolbar">
+          <input id="noShowSearchInput" placeholder="Search No Show..." onkeyup="renderNoShow()">
+          <input id="noShowFromDate" type="date" onchange="renderNoShow()">
+          <input id="noShowToDate" type="date" onchange="renderNoShow()">
+          <button onclick="exportNoShow()">Export Excel</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Date</th><th>Mobile</th><th>Patient</th><th>Booking</th><th>Agent</th><th>Doctor</th><th>Branch</th><th>Campaign</th><th>Amount</th><th>Finance Notes</th>
+              </tr>
+            </thead>
+            <tbody id="noShowTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="campaigns" class="page hidden">
+        <div class="form-card">
+          <h3 id="campaignFormTitle">Create Campaign</h3>
+          <input type="hidden" id="campaignId">
+          <div class="grid">
+            <input id="campaignName" placeholder="Campaign Name">
+            <input id="campaignCode" placeholder="Campaign Code">
+            <input id="campaignCost" type="number" placeholder="Campaign Cost">
+          </div>
+          <button onclick="saveCampaign()">Save Campaign</button>
+          <button class="secondary" onclick="clearCampaignForm()">Clear</button>
+        </div>
+        <div class="panel">
+          <h3>Campaigns List</h3>
+          <div id="campaignsList"></div>
+        </div>
+      </section>
+
+<section id="users" class="page hidden">
+        <div class="form-card">
+          <h3 id="userFormTitle">Create User & Permissions</h3>
+          <input type="hidden" id="editUserId">
+
+          <div class="grid">
+            <input id="newFullName" placeholder="Full Name">
+            <input id="newUsername" placeholder="Username">
+            <input id="newPassword" type="password" placeholder="Password / New Password">
+            <select id="newRole" onchange="togglePermissionPanel()">
+              <option>Sales</option>
+              <option>Manager</option>
+              <option>Admin</option>
+            </select>
+          </div>
+
+          <div id="permissionPanel" class="permissions-box">
+            <h4>Screen Access</h4>
+            <div class="permissions-grid">
+              <label><input type="checkbox" id="perm_dashboard_view" checked> Dashboard View</label>
+              <label><input type="checkbox" id="perm_leads_view" checked> Leads View</label>
+              <label><input type="checkbox" id="perm_finance_view"> Finance View</label>
+              <label><input type="checkbox" id="perm_addlead_view" checked> Add Lead Page</label>
+              <label><input type="checkbox" id="perm_reports_view"> Reports View</label>
+              <label><input type="checkbox" id="perm_users_view"> Users View</label>
+            </div>
+
+            <h4>Actions</h4>
+            <div class="permissions-grid">
+              <label><input type="checkbox" id="perm_lead_add" checked> Add Lead / Save New Lead</label>
+              <label><input type="checkbox" id="perm_lead_edit"> Edit Lead</label>
+              <label><input type="checkbox" id="perm_lead_delete"> Delete Lead</label>
+              <label><input type="checkbox" id="perm_finance_save"> Finance Save</label>
+              <label><input type="checkbox" id="perm_user_create"> Create / Edit Users</label>
+            </div>
+          </div>
+
+          <button id="userSaveButton" onclick="saveUser()">Create User</button>
+          <button class="secondary" onclick="clearUserForm()">Clear</button>
+        </div>
+
+        <div class="panel">
+          <h3>Users List</h3>
+          <div id="usersList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
